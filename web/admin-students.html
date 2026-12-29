@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="students-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2>SkillAssess</h2>
+            <p>Admin Panel</p>
+            <nav>
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="admin-questions.html">Questions</a>
+                <a href="admin-students.html" class="active">Students</a>
+                <a href="admin-performance.html">Performance</a>
+                <a href="#" onclick="adminLogout(); return false;">Logout</a>
+            </nav>
+        </aside>
+        <main class="students-main">
+            <div class="students-header">
+                <div>
+                    <h1>Manage Students</h1>
+                    <p>View and manage registered students</p>
+                </div>
+            </div>
+            <div class="students-summary">
+                <div class="students-summary-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div>
+                    <p>Total Registered Students</p>
+                    <h2 id="totalRegisteredStudents">0</h2>
+                </div>
+            </div>
+            <section class="students-container">
+                <div class="students-table-header">
+                    <div>
+                        <h2>Registered Students</h2>
+                        <p id="studentsCount">Loading students...</p>
+                    </div>
+                    <input type="search" id="studentSearch" placeholder="Search by ID, name or email">
+                </div>
+                <p id="studentsMessage"></p>
+                <div class="students-table-wrapper">
+                    <table class="students-table">
+                        <thead><tr><th>S.No</th><th>Student ID</th><th>Student Name</th><th>Email</th><th>Assessments</th><th>Action</th></tr></thead>
+                        <tbody id="studentsTableBody"><tr><td colspan="6">Loading students...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="api-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

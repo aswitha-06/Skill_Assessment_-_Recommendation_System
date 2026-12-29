@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Performance | SkillAssess</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="performance-page">
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h2>SkillAssess</h2>
+            <p>Admin Panel</p>
+            <nav>
+                <a href="admin-dashboard.html">Dashboard</a>
+                <a href="admin-questions.html">Questions</a>
+                <a href="admin-students.html">Students</a>
+                <a href="admin-performance.html" class="active">Performance</a>
+                <a href="#" onclick="adminLogout(); return false;">Logout</a>
+            </nav>
+        </aside>
+        <main class="performance-main">
+            <header class="performance-header">
+                <div>
+                    <h1>Assessment Performance</h1>
+                    <p>View and analyze student assessment results.</p>
+                </div>
+            </header>
+            <div class="performance-stats">
+                <div class="performance-card">
+                    <p>Total Results</p>
+                    <h2 id="totalPerformance">0</h2>
+                </div>
+            </div>
+            <div class="performance-container">
+                <div class="performance-toolbar">
+                    <h2>Student Results</h2>
+                    <div class="performance-filters">
+                        <input type="text" id="performanceSearch" placeholder="Search by student name or ID">
+                        <select id="performanceSkillFilter">
+                            <option value="all">All Skills</option>
+                            <option value="Java">Java</option>
+                            <option value="SQL">SQL</option>
+                            <option value="Python">Python</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="performanceMessage"></p>
+                <div class="performance-table-wrapper">
+                    <table class="performance-table">
+                        <thead><tr><th>S.No</th><th>Assessment ID</th><th>Student ID</th><th>Student Name</th><th>Skill</th><th>Score</th><th>Percentage</th><th>Assessment Date</th></tr></thead>
+                        <tbody id="performanceTableBody"><tr><td colspan="8">Loading performance...</td></tr></tbody>
+                    </table>
+                </div>
+                <p id="performanceCount"></p>
+            </div>
+        </main>
+    </div>
+    <script src="api-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

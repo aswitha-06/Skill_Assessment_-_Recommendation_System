@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SkillAssess</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+
+            <h2>SkillAssess</h2>
+            <p>Admin Panel</p>
+
+            <nav>
+                <a href="admin-dashboard.html" class="active">
+                    Dashboard
+                </a>
+
+                <a href="admin-questions.html">
+                    Questions
+                </a>
+
+                <a href="admin-students.html">
+                    Students
+                </a>
+
+                <a href="admin-performance.html">
+                    Performance
+                </a>
+
+                <button onclick="adminLogout()">
+                    Logout
+                </button>
+            </nav>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage and monitor your assessment system.</p>
+                </div>
+
+                <div class="admin-profile">
+                    <span id="adminName">Admin</span>
+                </div>
+
+            </header>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Assessments</p>
+                    <h2 id="totalAssessments">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Questions</p>
+                    <h2 id="totalQuestions">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Score</p>
+                    <h2 id="averageScore">--%</h2>
+                </div>
+
+            </section>
+
+            <p id="dashboardMessage"></p>
+
+            <section class="dashboard-section">
+
+                <h2>Quick Actions</h2>
+
+                <div class="quick-actions">
+
+                    <a href="admin-questions.html">
+                        Manage Questions
+                    </a>
+
+                    <a href="admin-students.html">
+                        View Students
+                    </a>
+
+                    <a href="admin-performance.html">
+                        View Performance
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="api-config.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+</html>

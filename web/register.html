@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>SkillAssess</h2>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <section class="registration">
+        <h1>Create Your Account</h1>
+        <p>Register to assess and improve your skills.</p>
+
+        <form id="registerForm">
+
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <input type="password" id="password"
+                   placeholder="Create password" required>
+            
+            <button type="submit">Register</button>
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

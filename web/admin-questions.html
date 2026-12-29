@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Questions</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="questions-page">
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <h2>SkillAssess</h2>
+        <p>Admin Panel</p>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+
+            <a href="admin-questions.html"
+               class="active">Questions</a>
+
+            <a href="admin-students.html">Students</a>
+
+            <a href="admin-performance.html">
+                Performance
+            </a>
+
+            <a href="#" onclick="adminLogout()">
+                Logout
+            </a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content questions-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Manage Questions</h1>
+
+                <p>
+                    Add, update and manage assessment questions.
+                </p>
+            </div>
+
+        </header>
+
+
+        <!-- QUESTION CONTROLS -->
+
+        <div class="question-controls">
+
+            <select id="skillFilter">
+
+                <option value="all">All Skills</option>
+                <option value="Java">Java</option>
+                <option value="SQL">SQL</option>
+                <option value="Python">Python</option>
+
+            </select>
+
+            <button id="addQuestionBtn">
+
+                + Add Question
+
+            </button>
+
+        </div>
+
+
+        <!-- ADD / EDIT QUESTION FORM -->
+
+        <div id="questionFormContainer"
+             class="question-form-container"
+             hidden>
+
+            <h2 id="questionFormTitle">
+                Add New Question
+            </h2>
+
+            <form id="addQuestionForm">
+
+                <label>Skill</label>
+
+                <select name="skill" required>
+
+                    <option value="">Select Skill</option>
+                    <option value="Java">Java</option>
+                    <option value="SQL">SQL</option>
+                    <option value="Python">Python</option>
+
+                </select>
+
+
+                <label>Question</label>
+
+                <textarea
+                    name="question"
+                    rows="3"
+                    required>
+                </textarea>
+
+
+                <label>Option A</label>
+
+                <input type="text"
+                       name="optionA"
+                       required>
+
+
+                <label>Option B</label>
+
+                <input type="text"
+                       name="optionB"
+                       required>
+
+
+                <label>Option C</label>
+
+                <input type="text"
+                       name="optionC"
+                       required>
+
+
+                <label>Option D</label>
+
+                <input type="text"
+                       name="optionD"
+                       required>
+
+
+                <label>Correct Option</label>
+
+                <select name="correctOption" required>
+
+                    <option value="">
+                        Select Correct Option
+                    </option>
+
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+
+                </select>
+
+
+                <label>Topic</label>
+
+                <input type="text"
+                       name="topic"
+                       required>
+
+
+                <label>Difficulty</label>
+
+                <select name="difficulty" required>
+
+                    <option value="">
+                        Select Difficulty
+                    </option>
+
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+
+                </select>
+
+
+                <p id="questionFormMessage"></p>
+
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            id="saveQuestionBtn">
+
+                        Save Question
+
+                    </button>
+
+                    <button type="button"
+                            id="cancelQuestionBtn">
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- QUESTIONS TABLE -->
+
+        <div class="questions-container">
+
+            <table class="questions-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>S.No</th>
+                        <th>Question ID</th>
+                        <th>Skill</th>
+                        <th>Question</th>
+                        <th>Topic</th>
+                        <th>Difficulty</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="questionsTableBody">
+
+                    <tr>
+                        <td colspan="7">
+                            Loading questions...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+<script src="api-config.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

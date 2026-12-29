@@ -1,0 +1,7 @@
+*.class
+.vscode/
+.env
+.env.*
+.idea/
+*.iml
+*.log

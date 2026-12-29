@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Results - SkillAssess</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="registration" id="reportContent">
+
+        <h1>SkillAssess</h1>
+
+        <h2>Assessment Results</h2>
+
+        <hr>
+
+        <!-- Student Details -->
+        <div class="report-student-details">
+
+            <h3>Student Information</h3>
+
+            <p>
+                <strong>Name:</strong>
+                <span id="reportStudentName"></span>
+            </p>
+
+            <p>
+                <strong>Student ID:</strong>
+                <span id="reportStudentId"></span>
+            </p>
+
+        </div>
+
+        <hr>
+
+        <!-- Assessment Details -->
+        <h2 id="resultSkill"></h2>
+
+        <div class="result-card">
+
+            <h3>Your Score</h3>
+
+            <h1 id="resultScore"></h1>
+
+            <h2 id="resultPercentage"></h2>
+
+            <p id="performanceFeedback"></p>
+
+        </div>
+
+        <!-- Topic-wise Performance -->
+        <div class="topic-performance-section">
+
+            <h2>Topic-wise Performance</h2>
+
+            <p class="topic-description">
+                Identify your strengths and areas for improvement.
+            </p>
+
+            <div id="topicPerformanceList">
+                Loading topic-wise performance...
+            </div>
+
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations-section">
+
+            <h2>Recommended Topics</h2>
+
+            <div id="recommendationsList">
+                Loading recommendations...
+            </div>
+
+        </div>
+
+        <p id="resultMessage">
+            Your assessment has been completed successfully!
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Generated on:</strong>
+            <span id="reportDate"></span>
+        </p>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="report-actions">
+
+        <button onclick="window.print()">
+            Download Assessment Report
+        </button>
+
+        <button onclick="window.location.href='dashboard.html'">
+            Back to Dashboard
+        </button>
+
+    </div>
+
+    <script>
+
+        document.getElementById("reportStudentName").textContent =
+            localStorage.getItem("studentName") || "Student";
+
+        document.getElementById("reportStudentId").textContent =
+            localStorage.getItem("studentId") || "Not available";
+
+        document.getElementById("reportDate").textContent =
+            new Date().toLocaleDateString("en-IN");
+
+    </script>
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

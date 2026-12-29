@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SkillAssess</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>SkillAssess</h2>
+
+        <nav>
+            <a href="index.html">Home</a>
+
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown">
+
+                <button onclick="toggleProfile()" class="profile-button">
+                    <span id="headerStudentName">Profile</span> ▼
+                </button>
+
+                <div id="profileMenu" class="profile-menu">
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        <strong>Name:</strong>
+                        <span id="profileStudentName"></span>
+                    </p>
+
+                    <p>
+                        <strong>Student ID:</strong>
+                        <span id="profileStudentId"></span>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <span id="profileStudentEmail"></span>
+                    </p>
+
+                    <hr>
+
+                    <button onclick="window.location.href='change-password.html'">
+                        Change Password
+                    </button>
+                </div>
+
+            </div>
+
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <section class="dashboard">
+
+        <h1 id="welcomeMessage">Welcome, Student!</h1>
+
+        <p>Select a skill below to start your assessment.</p>
+
+        <!-- Skill Selection Section -->
+        <div class="skill-container">
+
+            <div class="skill-card">
+                <h2>Java</h2>
+                <p>Test your Core Java knowledge.</p>
+
+                <button onclick="startAssessment('Java')">
+                    Start Assessment
+                </button>
+            </div>
+
+            <div class="skill-card">
+                <h2>SQL</h2>
+                <p>Test your database and SQL knowledge.</p>
+
+                <button onclick="startAssessment('SQL')">
+                    Start Assessment
+                </button>
+            </div>
+
+            <div class="skill-card">
+                <h2>Python</h2>
+                <p>Test your Python programming knowledge.</p>
+
+                <button onclick="startAssessment('Python')">
+                    Start Assessment
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+
+            <h2>My Progress</h2>
+
+            <p>
+                Assessments completed:
+                <span id="completedCount">0</span>
+            </p>
+
+            <p>
+                Your recommendations will appear after completing an assessment.
+            </p>
+
+        </div>
+
+        <!-- Skill Performance Section -->
+        <div class="history-section">
+
+            <h2>My Skill Performance</h2>
+
+            <div id="performanceChart">
+                Loading performance...
+            </div>
+
+        </div>
+
+        <!-- Assessment History Section -->
+        <div class="history-section">
+
+            <h2>My Assessment History</h2>
+
+            <div id="assessmentHistory">
+                Loading assessment history...
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Student Login Check and Profile Details -->
+    <script>
+
+        const studentId = localStorage.getItem("studentId");
+        const studentName = localStorage.getItem("studentName");
+
+        if (!studentId) {
+
+            window.location.href = "login.html";
+
+        } else {
+
+            document.getElementById("profileStudentName").textContent =
+                studentName || "Student";
+
+            document.getElementById("profileStudentId").textContent =
+                studentId;
+
+            document.getElementById("profileStudentEmail").textContent =
+            localStorage.getItem("studentEmail") || "Not available";
+
+            document.getElementById("headerStudentName").textContent =
+                studentName || "Profile";
+
+        }
+
+        // Toggle Profile Dropdown
+        function toggleProfile() {
+
+            const menu = document.getElementById("profileMenu");
+
+            menu.style.display =
+                menu.style.display === "block" ? "none" : "block";
+
+        }
+
+    </script>
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+    <!-- Progress Comparison Section -->
+    <section class="progress-section">
+
+        <h2>Progress Comparison</h2>
+
+        <p class="progress-description">
+            Compare your latest assessment scores with your previous attempts.
+        </p>
+
+        <div id="progressContainer" class="progress-container">
+
+            <p>Loading progress...</p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

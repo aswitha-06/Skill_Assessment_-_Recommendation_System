@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h2>SkillAssess</h2>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    
+    <section class="assessment-container">
+
+        <h1 id="skillTitle">Java Assessment</h1>
+
+        <!-- Instructions Screen -->
+        <div id="instructionsScreen" class="instructions-box">
+
+            <h3>Assessment Instructions</h3>
+
+            <ul>
+                <li>Each assessment contains 25 questions.</li>
+                <li>Select one option for each question.</li>
+                <li>Answer all questions before submitting.</li>
+                <li>Your score and recommended topics will appear after submission.</li>
+                <li>You have 25 minutes to complete the assessment.</li>
+                <li>The assessment will be automatically submitted when time expires.</li>
+            </ul>
+
+            <label>
+                <input type="checkbox" id="acceptInstructions">
+                I have read and accept the instructions.
+            </label>
+
+            <br><br>
+
+            <button id="startAssessmentButton" disabled>
+                Start Assessment
+            </button>
+
+        </div>
+
+        <!-- Questions Screen -->
+        <div id="assessmentContent" style="display:none;">
+            <!-- Assessment Timer -->
+            <div class="assessment-timer" id="timerBox"
+                style="text-align:center;
+                        background:#f0eafb;
+                        padding:15px;
+                        border-radius:10px;
+                        margin-bottom:20px;">
+
+                <strong>Time Remaining</strong>
+
+                <h2 id="timerDisplay"
+                    style="margin:5px;
+                        color:#7055b5;">
+                    25:00
+                </h2>
+
+            </div>
+
+            <p id="questionNumber">Question 1 of 5</p>
+
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <div class="question-box">
+
+                <h3 id="questionText">Loading question...</h3>
+
+                <div id="optionsContainer">
+
+                    <label class="option">
+                        <input type="radio" name="answer" value="A">
+                        <span id="optionA"></span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer" value="B">
+                        <span id="optionB"></span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer" value="C">
+                        <span id="optionC"></span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="answer" value="D">
+                        <span id="optionD"></span>
+                    </label>
+
+                </div>
+            </div>
+
+            <div class="assessment-buttons">
+                <button id="nextButton">Next Question</button>
+
+                <button id="submitButton" style="display:none;">
+                    Submit Assessment
+                </button>
+            </div>
+            
+            <div id="submitConfirmation" class="instructions-box"
+                style="display:none;">
+
+                <h3>Confirm Submission</h3>
+
+                <p>Are you sure you want to submit your assessment?</p>
+
+                <button id="confirmSubmitButton">
+                    Confirm Submit
+                </button>
+
+                <button id="cancelSubmitButton">
+                    Cancel
+                </button>
+
+            </div>
+            <p id="assessmentMessage"></p>
+
+        </div>
+
+    </section>
+
+    <script src="api-config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
