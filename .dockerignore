@@ -1,0 +1,6 @@
+.git
+.vscode
+*.class
+src.zip
+.env
+*.log
